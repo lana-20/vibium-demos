@@ -131,9 +131,12 @@ python3 -I tools/serve.py &               # http://127.0.0.1:8765/
 ./run.sh https://lana-20.github.io/vibium-demos/voice-agent/site/   # or against the live page
 ./record.sh                               # the same, with video and sound
 .venv-kokoro/bin/python video/build.py    # the narrated video → out/
+.venv-kokoro/bin/python video/build.py --music <file>   # with a soundtrack
 ```
 
 ## Licenses
 
 Juniper's voice: Piper `en_US-ljspeech-high` (LJ Speech, public domain).
 Customer and narrator: Kokoro-82M (Apache-2.0). Whisper models: MIT.
+The soundtrack is not in this repo. `build.py` keeps it out of every
+customer and Juniper line, and out of the silent agent's silence.
