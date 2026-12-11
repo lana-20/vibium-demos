@@ -1,0 +1,5 @@
+1797026096639	1797026097434	click [data-testid=talk]
+1797026097446	1797026102093	listen --json
+1797026102187	1797026104917	say Hi, can I get a large latte, please?
+1797026104928	1797026115083	listen --json
+1797026115176	1797026116313	text [data-testid=log] li.agent:last-child

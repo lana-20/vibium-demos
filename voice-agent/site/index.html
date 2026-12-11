@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper — a voice barista to test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot" aria-hidden="true"></span>Juniper Coffee</div>
+  <div id="mode" class="mode" data-testid="mode">voice agent</div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="meters" aria-hidden="true">
+      <div class="meter"><span>mic</span><canvas id="micMeter" width="300" height="40"></canvas></div>
+      <div class="meter"><span>speaker</span><canvas id="spkMeter" width="300" height="40"></canvas></div>
+    </div>
+
+    <button id="talk" class="talk" data-testid="talk">Start talking</button>
+    <p id="status" class="status" data-testid="status" role="status">Loading the ears (Whisper tiny, in your browser)…</p>
+
+    <ol id="log" class="log" data-testid="log" aria-live="polite"></ol>
+  </section>
+
+  <aside class="order" aria-labelledby="orderTitle">
+    <h2 id="orderTitle">Your order</h2>
+    <ul id="items" data-testid="items"><li class="empty">Nothing yet</li></ul>
+    <p id="orderState" data-testid="orderState">open</p>
+    <h3>Try saying</h3>
+    <ul class="hints">
+      <li>“A large latte, please.”</li>
+      <li>“Can I get a small mocha?”</li>
+      <li>“That's all.”</li>
+    </ul>
+    <p class="fine">Menu: latte, cappuccino, mocha, americano · small, medium, large.
+      Speech is transcribed on this device; nothing is uploaded.</p>
+    <p class="fine" data-testid="vibium-note">Watching Vibium drive this page? You will hear Juniper but not the
+      customer: <code>vibium say</code> speaks straight into the page's microphone, not your speakers.</p>
+  </aside>
+</main>
+
+<footer>
+  A test target for <a href="https://github.com/VibiumDev/vibium">Vibium</a>'s <code>say</code> and <code>listen</code>.
+  Planted bugs: <a href="?bug=silent">silent</a> · <a href="?bug=mismatch">mismatch</a> · <a href="?bug=slow">slow</a> · <a href="./">none</a>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

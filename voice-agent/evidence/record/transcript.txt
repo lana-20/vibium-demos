@@ -1,0 +1,72 @@
+
+## 1. The happy path
+$ vibium go http://127.0.0.1:8765/
+$ vibium click [data-testid=talk]
+  Clicked element: [data-testid=talk]
+$ vibium listen --json
+  heard: Hi, welcome to Juniper. What can I get you?
+  check greeting heard                               pass (ok)
+$ vibium say Hi, can I get a large latte, please?
+  Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
+$ vibium listen --json
+  heard: One large latte, anything else.
+  latency: 2810 ms
+  check reply says 'large latte'                     pass (ok)
+  check reply within 3000 ms                         pass (ok)
+$ vibium text [data-testid=items]
+  large latte
+$ vibium say That's all, thanks.
+  Said "That's all, thanks." (1.1 s, command  am_michael, cached)
+$ vibium listen --json
+  heard: Great your order is in. It'll be ready in about three minutes.
+  latency: 2480 ms
+  check order confirmed out loud                     pass (ok)
+$ vibium text [data-testid=orderState]
+  placed
+
+## 2. The silent agent (?bug=silent)
+$ vibium go http://127.0.0.1:8765/?bug=silent
+$ vibium click [data-testid=talk]
+  Clicked element: [data-testid=talk]
+$ vibium listen --json
+  heard: Welcome to Juniper. What can I get here?
+$ vibium say Hi, can I get a large latte, please?
+  Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
+$ vibium listen --json
+  heard: (nothing) no_speech: listened to session for 10.4 s, from the end of the last say, and heard no speech (peak level -120 dBFS)
+$ vibium text [data-testid=log] li.agent:last-child
+  One large latte. Anything else?
+  check screen shows the reply                       pass (ok)
+  check reply heard                                  fail (ok)
+
+## 3. Screen and voice disagree (?bug=mismatch)
+$ vibium go http://127.0.0.1:8765/?bug=mismatch
+$ vibium click [data-testid=talk]
+  Clicked element: [data-testid=talk]
+$ vibium listen --json
+  heard: Welcome to Juniper. What can I get here?
+$ vibium say Hi, can I get a large latte, please?
+  Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
+$ vibium listen --json
+  heard: One small latte, anything else.
+  latency: 2830 ms
+$ vibium text [data-testid=items]
+  large latte
+  check screen says 'large latte'                    pass (ok)
+  check voice says 'large latte'                     fail (ok)
+
+## 4. The slow agent (?bug=slow)
+$ vibium go http://127.0.0.1:8765/?bug=slow
+$ vibium click [data-testid=talk]
+  Clicked element: [data-testid=talk]
+$ vibium listen --json
+  heard: Hi, welcome to Juniper. What can I get you?
+$ vibium say Hi, can I get a large latte, please?
+  Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
+$ vibium listen --json
+  heard: One large latte, anything else.
+  latency: 5360 ms
+  check reply says 'large latte'                     pass (ok)
+  check reply within 3000 ms                         fail (ok)
+
+Every check came out as expected.

@@ -57,6 +57,12 @@ Whether you're a QA engineer modernizing your stack, a developer adding browser 
 
 📋 **[View the full interactive series index →](https://lana-20.github.io/vibium-demos/)**
 
+## 🎤 Runnable demos
+
+| Demo | Shows |
+|------|-------|
+| [Can your test hear your voice agent?](voice-agent/) | `vibium say` and `vibium listen` against Juniper, a voice barista: an order that works, and three planted bugs a screenshot test passes and an ear catches. [Video](https://github.com/lana-20/vibium-demos/releases/tag/voice-agent-video) · [live page](https://lana-20.github.io/vibium-demos/voice-agent/site/) |
+
 ---
 
 ## 🗂️ Repo Structure

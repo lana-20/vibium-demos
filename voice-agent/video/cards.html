@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<style>
+  :root { --ink:#1f2a2e; --muted:#5b6b70; --paper:#fbf7f1; --green:#2f7d6d; --orange:#e0793a; --red:#b3352b; --term:#1f2a2e; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--paper); color:var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif; }
+  .card { display:none; box-sizing:border-box; width:1920px; height:1080px; padding:120px 160px; flex-direction:column; justify-content:center; gap:36px; }
+  .card.on { display:flex; }
+  .kicker { font-size:30px; font-weight:700; color:var(--green); letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-size:96px; line-height:1.05; margin:0; letter-spacing:-.02em; }
+  h2 { font-size:72px; line-height:1.1; margin:0; letter-spacing:-.015em; }
+  p { font-size:40px; line-height:1.4; margin:0; color:var(--muted); max-width:1500px; }
+  .bug { color:var(--red); }
+  code, .term { font-family: ui-monospace, Menlo, monospace; }
+  .term { background:var(--term); color:#e8efe9; border-radius:20px; padding:40px 48px; font-size:36px; line-height:1.6; }
+  .term .c { color:#9fb6ad; }
+  .flow { display:grid; grid-template-columns: 1fr auto 1fr; gap:28px; align-items:center; font-size:38px; }
+  .box { background:#fff; border:2px solid #e6ded2; border-radius:20px; padding:28px 32px; line-height:1.4; }
+  .box b { display:block; font-family: ui-monospace, Menlo, monospace; font-size:40px; color:var(--green); margin-bottom:8px; }
+  .arrow { font-size:56px; color:var(--orange); }
+  table { border-collapse:collapse; font-size:40px; }
+  th, td { text-align:left; padding:18px 36px 18px 0; border-bottom:2px solid #e6ded2; }
+  th { color:var(--muted); font-size:30px; text-transform:uppercase; letter-spacing:.06em; }
+  .pass { color:var(--green); font-weight:700; }
+  .fail { color:var(--red); font-weight:700; }
+  .num { font-size:200px; font-weight:800; color:var(--green); line-height:1; }
+  .num.bug { color:var(--red); }
+</style>
+</head>
+<body>
+<section class="card" id="title">
+  <div class="kicker">Vibium · say &amp; listen</div>
+  <h1>Can your test hear<br>your voice agent?</h1>
+  <p>Juniper is a voice barista. A screenshot can tell you what it shows. Only an ear can tell you what it says.</p>
+</section>
+
+<section class="card" id="how">
+  <div class="kicker">How it works</div>
+  <div class="flow">
+    <div class="box"><b>vibium say</b>Speaks text into the page's microphone</div>
+    <div class="arrow">→ Juniper →</div>
+    <div class="box"><b>vibium listen</b>Hears what the page plays: the words and the reply latency</div>
+  </div>
+  <p>No real microphone, no sound card. Firefox, with Vibium recording the video.</p>
+</section>
+
+<section class="card" id="hear">
+  <div class="kicker">Why you hear only Juniper</div>
+  <h2>Live, you hear the agent.<br>You never hear the customer.</h2>
+  <p><code>vibium say</code> plays into a virtual microphone inside the page, not your speakers. Juniper's replies go to the speakers, so those you hear.</p>
+  <p>In this video, the customer's voice is mixed back in from the recording's <code>audio/</code> folder.</p>
+</section>
+
+<section class="card" id="scene1">
+  <div class="num">1</div>
+  <h2>The happy path</h2>
+  <p>Order a large latte. Hear the reply in under three seconds.</p>
+</section>
+
+<section class="card" id="scene2">
+  <div class="num bug">2</div>
+  <h2>The silent agent <span class="bug">· planted bug</span></h2>
+  <p>The reply is on screen. Nothing plays.</p>
+</section>
+
+<section class="card" id="scene3">
+  <div class="num bug">3</div>
+  <h2>Screen and voice disagree <span class="bug">· planted bug</span></h2>
+  <p>The screen says large. The voice says small.</p>
+</section>
+
+<section class="card" id="scene4">
+  <div class="num bug">4</div>
+  <h2>The slow agent <span class="bug">· planted bug</span></h2>
+  <p>The right answer, two and a half seconds later than it should be.</p>
+</section>
+
+<section class="card" id="verdict">
+  <div class="kicker">The verdict</div>
+  <table>
+    <tr><th>Scene</th><th>Screen-only test</th><th>Test that listens</th></tr>
+    <tr><td>1 · Happy path</td><td class="pass">pass</td><td class="pass">pass</td></tr>
+    <tr><td>2 · Silent agent</td><td class="pass">pass</td><td class="fail">caught: no speech</td></tr>
+    <tr><td>3 · Screen and voice disagree</td><td class="pass">pass</td><td class="fail">caught: “small”</td></tr>
+    <tr><td>4 · Slow agent</td><td class="pass">pass</td><td class="fail">caught: over budget</td></tr>
+  </table>
+</section>
+
+<section class="card" id="lesson">
+  <div class="kicker">One lesson</div>
+  <h2>Keep speech recognition<br>off the main thread.</h2>
+  <p>A busy main thread made the audio late, and every latency after it read seconds too long. Whisper in a Web Worker fixed it.</p>
+</section>
+
+<section class="card" id="try">
+  <div class="kicker">Try it</div>
+  <div class="term"><span class="c"># a page that asked for the microphone is open</span><br>vibium say "Can I get a large latte?"<br>vibium listen --json<br><span class="c"># {"text":"One large latte, anything else.","latencyMs":2610,…}</span></div>
+  <p>On Vibium's main branch. The page, the script and every recording are in the demo.</p>
+</section>
+<script>
+  const id = location.hash.slice(1) || 'title';
+  document.getElementById(id).classList.add('on');
+</script>
+</body>
+</html>
