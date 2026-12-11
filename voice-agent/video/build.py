@@ -192,7 +192,7 @@ def rec_segment(n, idx, a=None, b=None, tail=1.2):
     else:
         ass += [
             f"Dialogue: 0,0:00:00.00,{end},Title,,0,0,0,,{{\\pos(40,20)}}{ass_escape(title)}",
-            f"Dialogue: 0,0:00:00.00,{end},Tag,,0,0,0,,{{\\pos(40,1032)}}Recorded by Vibium in Firefox. The customer's voice is mixed in from the recording: live, it goes only to the page's microphone.",
+            f"Dialogue: 0,0:00:00.00,{end},Tag,,0,0,0,,{{\\pos(40,1032)}}Recorded by Vibium in the browser. The customer's voice is mixed in from the recording: live, it goes only to the page's microphone.",
             f"Dialogue: 0,0:00:00.00,{end},Head,,0,0,0,,{{\\pos(1318,102)}}run.sh — what Vibium sent and heard",
         ]
         rows, y = [], 150

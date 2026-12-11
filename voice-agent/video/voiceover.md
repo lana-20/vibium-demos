@@ -22,7 +22,7 @@ Can your test hear your voice agent? In the next four minutes, you will test a v
 
 ## how
 Meet the two commands. Vibium say turns text into speech, and plays it into the page's microphone. Vibium listen hears what the page plays, and gives you back the words, and the reply latency: how long the agent took to start answering.
-No real microphone. No sound card. Vibium drives Firefox and records the video.
+No real microphone. No sound card. Vibium drives the browser and records the video.
 
 ## hear
 Before we start, one thing that surprises people. If you watch a run live, you hear Juniper, but you never hear the customer.
