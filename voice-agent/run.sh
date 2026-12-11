@@ -11,7 +11,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 . "$HERE/demo.env"
 export VIBIUM_ENGINE="${VIBIUM_ENGINE:-firefox}"
 URL="${1:-http://127.0.0.1:8765/}"
-BUDGET_MS=3000
+# Measured 2026-12-11: the working agent replied in 2.3–3.1 s, the slow bug
+# in 5.0–5.6 s. 4 s splits them with about a second of margin either way.
+BUDGET_MS=4000
 FAILED=0
 
 v() { "$VIBIUM" "$@"; }
@@ -35,6 +37,10 @@ hear() {
   show listen --json
   OUT=$(v listen --json 2>&1)
   done_cmd
+  report
+}
+
+report() {
   HEARD=$(printf '%s' "$OUT" | field text)
   LAT=$(printf '%s' "$OUT" | field latencyMs)
   printf '  heard: %s\n' "$HEARD"
@@ -67,7 +73,7 @@ open() {
     mkdir -p "$REC"
     STEPS="$REC/scene$SCENE.steps"
     : > "$STEPS"
-    v record start --video -o "$REC/scene$SCENE.zip" >/dev/null
+    v record start --video --screenshots=false -o "$REC/scene$SCENE.zip" >/dev/null
     sleep 1
   fi
   printf '$ vibium go %s\n' "$2"

@@ -56,7 +56,9 @@ From [`record.sh`](record.sh)'s run of [`run.sh`](run.sh), [`evidence/record/tra
 
 ```
 ## 1. The happy path
+$ vibium go http://127.0.0.1:8765/
 $ vibium click [data-testid=talk]
+  Clicked element: [data-testid=talk]
 $ vibium listen --json
   heard: Hi, welcome to Juniper. What can I get you?
   check greeting heard                               pass (ok)
@@ -64,9 +66,9 @@ $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
   heard: One large latte, anything else.
-  latency: 2810 ms
+  latency: 3070 ms
   check reply says 'large latte'                     pass (ok)
-  check reply within 3000 ms                         pass (ok)
+  check reply within 4000 ms                         pass (ok)
 ```
 
 Then three planted bugs, each one that a screen-only test passes:
@@ -75,7 +77,7 @@ Then three planted bugs, each one that a screen-only test passes:
 | --- | --- | --- |
 | 2 · `?bug=silent` | "One large latte. Anything else?" | `no_speech: listened to session for 10.4 s, from the end of the last say, and heard no speech (peak level -120 dBFS)` |
 | 3 · `?bug=mismatch` | Order: "large latte" | "One small latte, anything else." |
-| 4 · `?bug=slow` | The right reply | "One large latte, anything else.", at 5360 ms against a 3000 ms budget |
+| 4 · `?bug=slow` | The right reply | "One large latte, anything else.", at 5520 ms against a 4000 ms budget |
 
 `run.sh` exits 0 when every check comes out as its scene expects.
 
@@ -84,6 +86,10 @@ Then three planted bugs, each one that a screen-only test passes:
 - **Ears:** the microphone from `getUserMedia`, an energy-based end of
   speech, then Whisper tiny (`Xenova/whisper-tiny.en`, transformers.js) in a
   Web Worker. Firefox has no `SpeechRecognition`.
+- **Connecting:** after **Start talking**, Juniper waits 1.2 s before
+  greeting, like a call connecting. A test can only start `listen` after
+  `click` returns, and with recording on that took long enough to miss
+  "Hi, welcome to Juniper".
 - **Voice:** prerendered clips from [`site/lines.js`](site/lines.js),
   Piper's `en_US-ljspeech-high` voice (LJ Speech, public domain), played
   through Web Audio. `listen` hears Web Audio and media elements. It does not

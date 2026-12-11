@@ -4,6 +4,7 @@ const RATE = 16000;
 const START_RMS = 0.015;
 const END_SILENCE_MS = 700;
 const MAX_UTTERANCE_MS = 10000;
+const CONNECT_MS = 1200;
 
 const bug = new URLSearchParams(location.search).get('bug') || '';
 const $ = (id) => document.getElementById(id);
@@ -58,6 +59,7 @@ async function clip(name) {
 }
 
 function setStatus(t) { $('status').textContent = t; }
+const setMood = (m) => { document.body.dataset.state = m; };
 
 function addLog(who, text, meta) {
   const li = document.createElement('li');
@@ -110,6 +112,7 @@ async function speak(name) {
   addLog('agent', text);
   state.speaking = true;
   setStatus('Speaking…');
+  setMood('speaking');
   try {
     const buf = await clip(played);
     if (outCtx.state !== 'running') await outCtx.resume();
@@ -125,6 +128,11 @@ async function speak(name) {
   } finally {
     state.speaking = false;
     setStatus(state.orderState === 'placed' ? 'Order placed.' : 'Listening…');
+    setMood(state.orderState === 'placed' ? 'placed' : 'listening');
+    if (state.orderState === 'placed') {
+      $('talk').classList.replace('on', 'done');
+      $('talk').querySelector('span').textContent = 'Order placed';
+    }
   }
 }
 
@@ -207,13 +215,13 @@ function meter(canvas, analyser, color) {
 
 async function start() {
   $('talk').disabled = true;
-  $('talk').textContent = 'Listening';
+  $('talk').querySelector('span').textContent = 'Listening';
   $('talk').classList.add('on');
 
   outCtx = new AudioContext();
   outAnalyser = outCtx.createAnalyser();
   outAnalyser.fftSize = 1024;
-  meter($('spkMeter'), outAnalyser, '#e0793a');
+  meter($('spkMeter'), outAnalyser, '#c8643b');
 
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
@@ -224,7 +232,7 @@ async function start() {
   const inAnalyser = inCtx.createAnalyser();
   inAnalyser.fftSize = 1024;
   src.connect(inAnalyser);
-  meter($('micMeter'), inAnalyser, '#2f7d6d');
+  meter($('micMeter'), inAnalyser, '#3f7d63');
 
   // A ScriptProcessor only runs when something pulls it. A stream sink pulls
   // it without reaching the speakers, so this graph plays nothing.
@@ -264,6 +272,10 @@ async function start() {
   };
 
   state.listening = true;
+  // A call connects before anyone speaks. It also gives a test's listen,
+  // armed after the click returns, time to start before the greeting.
+  setStatus('Connecting…');
+  await new Promise((r) => setTimeout(r, CONNECT_MS));
   await speak('greet');
 }
 

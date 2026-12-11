@@ -90,7 +90,8 @@ def scene_lines(n):
     blocks = re.split(r"^## ", (REC / "transcript.txt").read_text(), flags=re.M)
     block = [b for b in blocks if b.startswith(f"{n}.")][0].splitlines()
     title = block[0]
-    steps = [line.split("\t") for line in (REC / f"scene{n}.steps").read_text().splitlines() if line]
+    steps = sorted((line.split("\t") for line in (REC / f"scene{n}.steps").read_text().splitlines() if line),
+                   key=lambda st: int(st[0]))
     return title, block[1:], steps
 
 

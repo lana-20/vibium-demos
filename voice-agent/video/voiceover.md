@@ -17,7 +17,7 @@ One thing that confuses people. Watch a run live, and you hear Juniper, but neve
 That is by design. Say plays into a virtual microphone inside the page, not into your speakers. In this video, the customer's voice is mixed back in from Vibium's recording.
 
 ## scene1
-First, an order that works. Listen hears the greeting. Say orders a large latte. Listen hears the reply, in under three seconds.
+First, an order that works. Listen hears the greeting. Say orders a large latte. Listen hears the reply, in under four seconds.
 [scene 1]
 
 ## scene2
