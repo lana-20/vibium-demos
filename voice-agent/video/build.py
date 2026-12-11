@@ -4,10 +4,10 @@ recordings in evidence/record/ and an optional music track.
     .venv-kokoro/bin/python video/build.py [--music <file>]
 
 Writes out/juniper-say-listen.mp4 (1920x1080) and out/juniper-say-listen.srt.
-The music is not committed. It never plays over the customer or Juniper:
-inside a recording it fills only the gaps between their lines, and it stays
-out of the silent agent's silence, which is the bug. Under narration it is
-ducked.
+The music is not committed. It plays on like a coffee shop's: under the
+customer's and Juniper's lines, and through the silent agent's silence, it
+drops to a faint floor; it fades up only in the gaps between lines. Under
+narration it is ducked.
 """
 import argparse
 import json
@@ -36,7 +36,7 @@ PAD = 0.6
 SAY_AS = [(r"\bVibium's\b", "[Vibium's](/vˈIbiəmz/)"), (r"\bVibium\b", "[Vibium](/vˈIbiəm/)")]
 
 # Music level by place, as a gain on a track normalised to -16 LUFS.
-MUSIC_FULL, MUSIC_GAP, MUSIC_UNDER_VOICE = 0.55, 0.30, 0.13
+MUSIC_FULL, MUSIC_GAP, MUSIC_UNDER_VOICE, MUSIC_FLOOR = 0.55, 0.30, 0.13, 0.035
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--music")
@@ -291,17 +291,17 @@ if args.music:
             for v0, v1 in s["voiced"]:
                 gain[int((t + v0) * SR):int((t + v1) * SR)] = MUSIC_UNDER_VOICE if s["music"] == "full" else MUSIC_UNDER_VOICE * 0.8
         else:
-            gain[a:b] = 0.0
+            gain[a:b] = MUSIC_FLOOR
             edges = [0.0] + [x for v in s["voiced"] for x in v] + [s["secs"]]
             gaps = list(zip(edges[0::2], edges[1::2]))
             if s["scene"] == 2 and s["voiced"]:
                 gaps = [g for g in gaps if g[1] <= s["voiced"][-1][1]]
             for g0, g1 in gaps:
-                g0, g1 = g0 + 0.35, g1 - 0.45
-                if g1 - g0 >= 1.0:
+                g0, g1 = g0 + 0.55, g1 - 0.6
+                if g1 - g0 >= 1.2:
                     gain[int((t + g0) * SR):int((t + g1) * SR)] = MUSIC_GAP
         t += s["secs"]
-    k = int(0.35 * SR)
+    k = int(0.9 * SR)
     gain = np.convolve(gain, np.ones(k, dtype=np.float32) / k, mode="same")
     fade = np.linspace(0, 1, int(2 * SR), dtype=np.float32)
     gain[:len(fade)] *= fade
