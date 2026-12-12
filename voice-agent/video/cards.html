@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Kalam:wght@300;400;700&family=Yellowtail&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --chalk:#f3efe6; --dim:#d9cbbb; --pink:#f2b8b0; --mint:#b9e3cf; --neon:#ffb37a; --hot:#ff6f61; --copper:#e08a5f; --red:#ff8f80; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; color:var(--chalk); font-family: Inter, system-ui, sans-serif; }
+  body {
+    background:
+      radial-gradient(1400px 700px at 50% -200px, #ffb37a30, transparent 70%),
+      radial-gradient(900px 500px at 50% 120%, #00000090, transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='96'><g fill='none' stroke='%23000' stroke-opacity='.34' stroke-width='4'><path d='M0 2h180M0 50h180M2 0v48M92 0v48M47 48v48M137 48v48'/></g></svg>"),
+      linear-gradient(180deg, #3a241c, #2a1c17 55%, #1b1311);
+  }
+  .card { display:none; box-sizing:border-box; width:1920px; height:1080px; padding:0; align-items:center; justify-content:center; text-align:center; }
+  .fit { display:flex; flex-direction:column; align-items:center; gap:34px; }
+  .fit > * { align-self:center !important; }
+  .flow, .term, table, .slate { text-align:left; }
+  .flow { align-items:stretch !important; } .flow .box { text-align:left; } .flow .arrow { text-align:center; align-self:center; }
+  .card.on { display:flex; }
+  .center { align-items:center; text-align:center; }
+  .kicker { font-family: Kalam, cursive; font-size:40px; color:var(--mint); transform: rotate(-1.5deg); }
+  .center .kicker { align-self:center; }
+  h1 { font-family: Fraunces, Georgia, serif; font-size:108px; line-height:1.04; margin:0; letter-spacing:-.02em; }
+  h2 { font-family: Fraunces, Georgia, serif; font-size:78px; line-height:1.08; margin:0; letter-spacing:-.015em; }
+  p { font-size:40px; line-height:1.45; margin:0; color:var(--dim); max-width:1300px; }
+  code, .mono { font-family: "JetBrains Mono", Menlo, monospace; }
+  p code { color:#fff2e4; font-size:.92em; }
+  .neon { font-family: Yellowtail, cursive; font-size:150px; line-height:1; color:#fff4ea; transform: rotate(-3deg);
+    text-shadow: 0 0 5px #fff, 0 0 14px var(--neon), 0 0 30px var(--neon), 0 0 60px var(--hot), 0 0 110px var(--hot); }
+  .neon.small { font-size:96px; }
+  .board { max-width:1120px; background: linear-gradient(135deg,#6b4a30,#47301f); padding:22px; border-radius:14px; box-shadow:0 30px 60px #000a; transform: rotate(-.5deg); }
+  .slate { background: radial-gradient(400px 200px at 25% 20%, #ffffff10, transparent 70%), #232a29; border-radius:6px; padding:56px 64px; box-shadow: inset 0 0 60px #000a; font-family: Kalam, cursive; }
+  .slate h2 { font-family: Kalam, cursive; font-weight:700; color:var(--pink); font-size:76px; }
+  .slate p { font-family: Kalam, cursive; color:var(--chalk); font-size:44px; font-weight:300; }
+  .flow { width:1220px; display:grid; grid-template-columns: 1fr auto 1fr; gap:34px; align-items:center; }
+  .box { background:#fffaf0; color:#2b1d17; border-radius:22px; padding:34px 38px; font-size:38px; line-height:1.4; box-shadow:0 20px 40px #0008; }
+  .box b { display:block; font-family: "JetBrains Mono", monospace; font-size:42px; color:#a24d2a; margin-bottom:10px; }
+  .arrow { font-family: Kalam, cursive; font-size:54px; color:var(--neon); text-align:center; line-height:1.2; }
+  .num { font-family: Fraunces, Georgia, serif; font-size:200px; font-weight:700; line-height:.95; color:var(--mint); }
+  .num.bug { color:var(--red); }
+  .tagbug { font-family: Kalam, cursive; color:var(--red); font-size:46px; }
+  .watch { display:inline-block; font-size:36px; color:#2b1d17; background:#fffaf0; padding:14px 26px; border-radius:999px; align-self:flex-start; box-shadow:0 12px 30px #0008; }
+  .watch b { color:#a24d2a; }
+  .big { font-family: Fraunces, Georgia, serif; font-size:84px; line-height:1.15; color:var(--chalk); max-width:1580px; }
+  .big em { font-style:normal; color:var(--neon); }
+  .big .red { color:var(--red); }
+  table { border-collapse:collapse; font-size:42px; white-space:nowrap; background:#fffaf0; color:#2b1d17; border-radius:22px; overflow:hidden; box-shadow:0 20px 40px #0008; }
+  th, td { text-align:left; padding:34px 48px; border-bottom:2px solid #eadfcd; }
+  th { color:#7a6558; font-size:28px; text-transform:uppercase; letter-spacing:.08em; background:#f7f0e3; }
+  .pass { color:#3f7d63; font-weight:700; }
+  .fail { color:#b3352b; font-weight:700; }
+  .term { background:#120d0b; color:#e8efe9; border-radius:22px; padding:44px 52px; font-size:40px; line-height:1.7; border:1px solid #ffffff1c; box-shadow:0 20px 40px #0009; }
+  .term .c { color:#9fb6ad; }
+  .credits { font-size:28px; color:var(--dim); line-height:1.6; }
+  .credits b { color:var(--chalk); font-weight:600; }
+  .links { font-family: "JetBrains Mono", monospace; font-size:34px; color:var(--neon); line-height:1.6; }
+</style>
+</head>
+<body>
+<section class="card center" id="coldopen">
+  <div class="big">The ticket says <em>large</em>.<br>Juniper said <span class="red">small</span>.</div>
+  <p style="font-size:52px;color:var(--chalk)">Would your tests notice?</p>
+</section>
+
+<section class="card center" id="intro">
+  <div class="kicker">a Vibium demo · say &amp; listen</div>
+  <div class="neon">Can your test hear?</div>
+  <p>Testing a voice agent by ear, end to end, in the browser.</p>
+</section>
+
+<section class="card" id="how">
+  <div class="kicker">Meet the two commands</div>
+  <div class="flow">
+    <div class="box"><b>vibium say</b>Speaks text into the page's microphone</div>
+    <div class="arrow">→<br>Juniper<br>→</div>
+    <div class="box"><b>vibium listen</b>Hears what the page plays: the words, and the reply latency</div>
+  </div>
+  <p style="max-width:none; white-space:nowrap; text-align:center; align-self:center; font-size:30px">No real microphone. No sound card. Vibium drives the browser and records the video.</p>
+</section>
+
+<section class="card" id="hear">
+  <div class="kicker">Why you hear only Juniper</div>
+  <h2>Live, you hear the agent.<br>You never hear the customer.</h2>
+  <p><code>vibium say</code> plays into a virtual microphone inside the page, not your speakers. Juniper's replies go to the speakers, so those you hear.</p>
+  <p>In this video, the customer's voice is mixed back in from the recording's <code>audio/</code> folder.</p>
+</section>
+
+<section class="card" id="scene1">
+  <div class="num">1</div>
+  <h2>The happy path</h2>
+  <div class="watch">Watch <b>the terminal</b>: the reply, and its latency under 4 s</div>
+</section>
+<section class="card center" id="scene1-after">
+  <div class="big">Every check passed.<br><em>That's the baseline.</em></div>
+</section>
+
+<section class="card" id="scene2">
+  <div class="num bug">2</div>
+  <h2>The silent agent <span class="tagbug">planted bug</span></h2>
+  <div class="watch">Watch <b>the conversation</b>, then listen</div>
+</section>
+<section class="card center" id="scene2-after">
+  <div class="big">The screen showed a reply.<br><span class="red">Nothing played.</span></div>
+  <p>Screenshot test: pass. Listen: <code>no_speech</code>, fail.</p>
+</section>
+
+<section class="card" id="scene3">
+  <div class="num bug">3</div>
+  <h2>Screen and voice disagree <span class="tagbug">planted bug</span></h2>
+  <div class="watch">Watch <b>the order ticket</b>, and listen to Juniper</div>
+</section>
+<section class="card center" id="scene3-after">
+  <div class="big">Ticket: <em>large latte</em>.<br>Juniper: <span class="red">“one small latte”</span>.</div>
+</section>
+
+<section class="card" id="scene4">
+  <div class="num bug">4</div>
+  <h2>The slow agent <span class="tagbug">planted bug</span></h2>
+  <div class="watch">Watch <b>the latency</b></div>
+</section>
+<section class="card center" id="scene4-after">
+  <div class="big">Right words.<br><span class="red">5.5 s</span> to start. Budget: 4 s.</div>
+</section>
+
+<section class="card center" id="verdict">
+  <div class="kicker">The scorecard</div>
+  <table>
+    <tr><th>Scene</th><th>Screen-only test</th><th>Test that listens</th></tr>
+    <tr><td>1 · Happy path</td><td class="pass">pass</td><td class="pass">pass</td></tr>
+    <tr><td>2 · Silent agent</td><td class="pass">pass</td><td class="fail">caught: no speech</td></tr>
+    <tr><td>3 · Screen and voice disagree</td><td class="pass">pass</td><td class="fail">caught: “small”</td></tr>
+    <tr><td>4 · Slow agent</td><td class="pass">pass</td><td class="fail">caught: over budget</td></tr>
+  </table>
+</section>
+
+<section class="card" id="try">
+  <div class="kicker">Try it yourself</div>
+  <div class="term"><span class="c"># a page that asked for the microphone is open</span><br>vibium say "Can I get a large latte?"<br>vibium listen --json<br><span class="c"># {"text":"One large latte, anything else.","latencyMs":3070,…}</span></div>
+  <p>Say and listen are on Vibium's <code>main</code> branch today.</p>
+</section>
+
+<section class="card center" id="outro">
+  <div class="neon small">Thanks for watching</div>
+  <div class="links">github.com/lana-20/vibium-demos<br>lana-20.github.io/vibium-demos/voice-agent/site/</div>
+  <div class="credits">
+    <b>Built with</b> Vibium<br><b>Juniper's voice</b> Piper, LJ Speech (public domain)<br><b>Customer &amp; narrator</b> Kokoro-82M (Apache-2.0)<br>
+    <b>Ears</b> Whisper via transformers.js and whisper.cpp
+  </div>
+</section>
+<section class="card" id="scenebg"></section>
+<script>
+  // Title-safe area: 90% of the frame. Each card's content is zoomed to fill it.
+  const SAFE_W = 1728, SAFE_H = 972, MAX_ZOOM = 2.2;
+  const id = location.hash.slice(1) || 'intro';
+  const card = document.getElementById(id);
+  card.classList.add('on');
+  if (card.children.length) {
+    const fit = document.createElement('div');
+    fit.className = 'fit';
+    fit.append(...card.childNodes);
+    card.append(fit);
+    const place = () => {
+      fit.style.zoom = 1;
+      const r = fit.getBoundingClientRect();
+      fit.style.zoom = Math.min(SAFE_W / r.width, SAFE_H / r.height, MAX_ZOOM);
+      const q = fit.getBoundingClientRect();
+      window.__fit = { zoom: +fit.style.zoom, left: Math.round(q.left), right: Math.round(1920 - q.right), top: Math.round(q.top), bottom: Math.round(1080 - q.bottom) };
+    };
+    document.fonts.ready.then(place);
+  }
+</script>
+</body>
+</html>

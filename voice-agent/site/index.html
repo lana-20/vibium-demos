@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper — coffee vibes, by voice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Kalam:wght@300;400;700&family=Yellowtail&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="wall">
+  <div class="brand">
+    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+      <path class="steam s1" d="M24 6c-4 5 4 8 0 14"/>
+      <path class="steam s2" d="M33 4c-4 5 4 8 0 14"/>
+      <path class="steam s3" d="M42 6c-4 5 4 8 0 14"/>
+      <path class="mug" d="M12 26h40v14a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z"/>
+      <path class="mug" d="M52 30h3a7 7 0 0 1 0 14h-4"/>
+    </svg>
+    <div>
+      <div class="name">Juniper</div>
+      <div class="tag">coffee &amp; conversation · est. 2026</div>
+    </div>
+  </div>
+
+  <div class="neon" aria-label="coffee vibes">
+    <span class="neon-text">coffee vibes</span>
+  </div>
+
+  <div id="mode" class="mode" data-testid="mode">voice agent</div>
+</header>
+
+<main>
+  <aside class="board" aria-labelledby="menuTitle">
+    <div class="chalk">
+      <h2 id="menuTitle" class="chalk-title">Today's menu</h2>
+      <ul class="menu">
+        <li><span>Latte</span><i></i><b>4.50</b></li>
+        <li><span>Cappuccino</span><i></i><b>4.25</b></li>
+        <li><span>Mocha</span><i></i><b>4.95</b></li>
+        <li><span>Americano</span><i></i><b>3.50</b></li>
+      </ul>
+      <p class="sizes">small · medium · large<br><small>+0.50 for each size up</small></p>
+
+      <svg class="doodle" viewBox="0 0 200 40" aria-hidden="true">
+        <path d="M6 24c30-14 52 12 84 0s56-14 104 2"/>
+        <ellipse cx="30" cy="14" rx="7" ry="4.5" transform="rotate(-25 30 14)"/>
+        <path d="M26 16c3-1 5-3 8-4"/>
+        <ellipse cx="170" cy="12" rx="7" ry="4.5" transform="rotate(20 170 12)"/>
+        <path d="M166 10c3 1 5 3 8 4"/>
+      </svg>
+
+      <h3 class="chalk-sub">Just say it</h3>
+      <ul class="hints">
+        <li>“A large latte, please.”</li>
+        <li>“Can I get a small mocha?”</li>
+        <li>“That's all.”</li>
+      </ul>
+      <p class="chalk-fine">Speech is transcribed on your device. Nothing is uploaded.</p>
+    </div>
+  </aside>
+
+  <section class="counter" aria-label="Conversation with Juniper">
+    <div class="meters" aria-hidden="true">
+      <div class="meter mic"><span>mic</span><canvas id="micMeter" width="300" height="40"></canvas></div>
+      <div class="meter spk"><span>speaker</span><canvas id="spkMeter" width="300" height="40"></canvas></div>
+    </div>
+
+    <div class="talk-wrap">
+      <button id="talk" class="talk" data-testid="talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>
+        <span>Start talking</span>
+      </button>
+      <p id="status" class="status" data-testid="status" role="status">Loading the ears (Whisper tiny, in your browser)…</p>
+    </div>
+
+    <ol id="log" class="log" data-testid="log" aria-live="polite"></ol>
+  </section>
+
+  <aside class="ticket-wrap" aria-labelledby="orderTitle">
+    <div class="ticket">
+      <div class="ticket-head">
+        <h2 id="orderTitle">Your order</h2>
+        <span class="ticket-no">No. 042</span>
+      </div>
+      <ul id="items" data-testid="items"><li class="empty">Nothing yet</li></ul>
+      <p id="orderState" data-testid="orderState">open</p>
+    </div>
+    <p class="note" data-testid="vibium-note">Watching Vibium drive this page? You will hear Juniper but not the
+      customer: <code>vibium say</code> speaks straight into the page's microphone, not your speakers.</p>
+  </aside>
+</main>
+
+<footer>
+  A test target for <a href="https://github.com/VibiumDev/vibium">Vibium</a>'s <code>say</code> and <code>listen</code>.
+  Planted bugs: <a href="?bug=silent">silent</a> · <a href="?bug=mismatch">mismatch</a> · <a href="?bug=slow">slow</a> · <a href="./">none</a>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
