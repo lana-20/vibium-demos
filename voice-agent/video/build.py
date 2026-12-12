@@ -39,7 +39,7 @@ PAGE_W = round(1280 * PAGE_H / 954 / 2) * 2
 CLIP_Y, CLIP_H = 30, 880
 CAPTION_TOP, CAPTION_Y = 925, 995
 # Kokoro reads "Vibium" as VIB-ee-um. It is VIBE-ee-um, like vibe + Selenium.
-SAY_AS = [(r"\bVibium's\b", "[Vibium's](/vˈIbiəmz/)"), (r"\bVibium\b", "[Vibium](/vˈIbiəm/)")]
+SAY_AS = [(r"\b(vibium)'s\b", r"[\1's](/vˈIbiəmz/)"), (r"\b(vibium)\b", r"[\1](/vˈIbiəm/)")]
 
 # Music level by place, as a gain on a track normalised to -16 LUFS.
 MUSIC_FULL, MUSIC_GAP, MUSIC_UNDER_VOICE, MUSIC_FLOOR = 0.55, 0.30, 0.13, 0.035
@@ -89,7 +89,7 @@ tts = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 def speak(text, path):
     said = text
     for pat, rep in SAY_AS:
-        said = re.sub(pat, rep, said)
+        said = re.sub(pat, rep, said, flags=re.I)
     audio = np.concatenate([a for _, _, a in tts(said, voice=VOICE)])
     sf.write(path, audio, 24000, subtype="PCM_16")
     return len(audio) / 24000
