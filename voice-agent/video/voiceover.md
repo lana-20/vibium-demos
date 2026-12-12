@@ -18,7 +18,7 @@ The customer asked for a large latte. The screen says large latte. Juniper just 
 
 ## intro
 [music full]
-Can your test hear your voice agent? In the next four minutes, you will test a voice agent by ear, with two new Vibium commands. You will see an order that works, and three bugs that pass every screen check, and fail the moment a test listens.
+Can your test hear your voice agent? In the next few minutes, you will test a voice agent by ear, with two new Vibium commands. You will see an order that works, and three bugs that pass every screen check, and fail the moment a test listens.
 
 ## how
 Meet the two commands. Vibium say turns text into speech, and plays it into the page's microphone. Vibium listen hears what the page plays, and gives you back the words, and the reply latency: how long the agent took to start answering.
@@ -58,9 +58,6 @@ The right answer, but it took five and a half seconds to start. Listen measured 
 
 ## verdict
 Here's the scorecard. A screen-only test passes all four scenes. A test that listens catches all three bugs.
-
-## lesson
-One lesson from building this. Keep speech recognition off the page's main thread. A busy main thread made the audio late, and every latency after it read seconds too long. Moving Whisper into a web worker fixed it.
 
 ## try
 Try it yourself. Open a page that asks for the microphone. Then run vibium say, and vibium listen, dash dash json. Say and listen are on Vibium's main branch today.

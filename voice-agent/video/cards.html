@@ -16,28 +16,32 @@
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='96'><g fill='none' stroke='%23000' stroke-opacity='.34' stroke-width='4'><path d='M0 2h180M0 50h180M2 0v48M92 0v48M47 48v48M137 48v48'/></g></svg>"),
       linear-gradient(180deg, #3a241c, #2a1c17 55%, #1b1311);
   }
-  .card { display:none; box-sizing:border-box; width:1920px; height:1080px; padding:110px 170px; flex-direction:column; justify-content:center; gap:34px; }
+  .card { display:none; box-sizing:border-box; width:1920px; height:1080px; padding:0; align-items:center; justify-content:center; text-align:center; }
+  .fit { display:flex; flex-direction:column; align-items:center; gap:34px; }
+  .fit > * { align-self:center !important; }
+  .flow, .term, table, .slate { text-align:left; }
+  .flow { align-items:stretch !important; } .flow .box { text-align:left; } .flow .arrow { text-align:center; align-self:center; }
   .card.on { display:flex; }
   .center { align-items:center; text-align:center; }
-  .kicker { font-family: Kalam, cursive; font-size:40px; color:var(--mint); transform: rotate(-1.5deg); align-self:flex-start; }
+  .kicker { font-family: Kalam, cursive; font-size:40px; color:var(--mint); transform: rotate(-1.5deg); }
   .center .kicker { align-self:center; }
   h1 { font-family: Fraunces, Georgia, serif; font-size:108px; line-height:1.04; margin:0; letter-spacing:-.02em; }
   h2 { font-family: Fraunces, Georgia, serif; font-size:78px; line-height:1.08; margin:0; letter-spacing:-.015em; }
-  p { font-size:40px; line-height:1.45; margin:0; color:var(--dim); max-width:1500px; }
+  p { font-size:40px; line-height:1.45; margin:0; color:var(--dim); max-width:1300px; }
   code, .mono { font-family: "JetBrains Mono", Menlo, monospace; }
   p code { color:#fff2e4; font-size:.92em; }
   .neon { font-family: Yellowtail, cursive; font-size:150px; line-height:1; color:#fff4ea; transform: rotate(-3deg);
     text-shadow: 0 0 5px #fff, 0 0 14px var(--neon), 0 0 30px var(--neon), 0 0 60px var(--hot), 0 0 110px var(--hot); }
   .neon.small { font-size:96px; }
-  .board { background: linear-gradient(135deg,#6b4a30,#47301f); padding:22px; border-radius:14px; box-shadow:0 30px 60px #000a; transform: rotate(-.5deg); }
+  .board { max-width:1120px; background: linear-gradient(135deg,#6b4a30,#47301f); padding:22px; border-radius:14px; box-shadow:0 30px 60px #000a; transform: rotate(-.5deg); }
   .slate { background: radial-gradient(400px 200px at 25% 20%, #ffffff10, transparent 70%), #232a29; border-radius:6px; padding:56px 64px; box-shadow: inset 0 0 60px #000a; font-family: Kalam, cursive; }
   .slate h2 { font-family: Kalam, cursive; font-weight:700; color:var(--pink); font-size:76px; }
   .slate p { font-family: Kalam, cursive; color:var(--chalk); font-size:44px; font-weight:300; }
-  .flow { display:grid; grid-template-columns: 1fr auto 1fr; gap:34px; align-items:center; }
+  .flow { width:1220px; display:grid; grid-template-columns: 1fr auto 1fr; gap:34px; align-items:center; }
   .box { background:#fffaf0; color:#2b1d17; border-radius:22px; padding:34px 38px; font-size:38px; line-height:1.4; box-shadow:0 20px 40px #0008; }
   .box b { display:block; font-family: "JetBrains Mono", monospace; font-size:42px; color:#a24d2a; margin-bottom:10px; }
   .arrow { font-family: Kalam, cursive; font-size:54px; color:var(--neon); text-align:center; line-height:1.2; }
-  .num { font-family: Kalam, cursive; font-size:220px; font-weight:700; line-height:.9; color:var(--mint); }
+  .num { font-family: Fraunces, Georgia, serif; font-size:200px; font-weight:700; line-height:.95; color:var(--mint); }
   .num.bug { color:var(--red); }
   .tagbug { font-family: Kalam, cursive; color:var(--red); font-size:46px; }
   .watch { display:inline-block; font-size:36px; color:#2b1d17; background:#fffaf0; padding:14px 26px; border-radius:999px; align-self:flex-start; box-shadow:0 12px 30px #0008; }
@@ -46,7 +50,7 @@
   .big em { font-style:normal; color:var(--neon); }
   .big .red { color:var(--red); }
   table { border-collapse:collapse; font-size:42px; white-space:nowrap; background:#fffaf0; color:#2b1d17; border-radius:22px; overflow:hidden; box-shadow:0 20px 40px #0008; }
-  th, td { text-align:left; padding:22px 44px; border-bottom:2px solid #eadfcd; }
+  th, td { text-align:left; padding:34px 48px; border-bottom:2px solid #eadfcd; }
   th { color:#7a6558; font-size:28px; text-transform:uppercase; letter-spacing:.08em; background:#f7f0e3; }
   .pass { color:#3f7d63; font-weight:700; }
   .fail { color:#b3352b; font-weight:700; }
@@ -76,7 +80,7 @@
     <div class="arrow">→<br>Juniper<br>→</div>
     <div class="box"><b>vibium listen</b>Hears what the page plays: the words, and the reply latency</div>
   </div>
-  <p style="max-width:none; white-space:nowrap; text-align:center; align-self:center; font-size:36px">No real microphone. No sound card. Vibium drives the browser and records the video.</p>
+  <p style="max-width:none; white-space:nowrap; text-align:center; align-self:center; font-size:30px">No real microphone. No sound card. Vibium drives the browser and records the video.</p>
 </section>
 
 <section class="card" id="hear">
@@ -134,13 +138,6 @@
   </table>
 </section>
 
-<section class="card" id="lesson">
-  <div class="board"><div class="slate">
-    <h2>One lesson</h2>
-    <p>Keep speech recognition off the main thread. A busy main thread made the audio late, and every latency after it read seconds too long. Whisper in a Web Worker fixed it.</p>
-  </div></div>
-</section>
-
 <section class="card" id="try">
   <div class="kicker">Try it yourself</div>
   <div class="term"><span class="c"># a page that asked for the microphone is open</span><br>vibium say "Can I get a large latte?"<br>vibium listen --json<br><span class="c"># {"text":"One large latte, anything else.","latencyMs":3070,…}</span></div>
@@ -151,14 +148,31 @@
   <div class="neon small">Thanks for watching</div>
   <div class="links">github.com/lana-20/vibium-demos<br>lana-20.github.io/vibium-demos/voice-agent/site/</div>
   <div class="credits">
-    <b>Built with</b> Vibium · <b>Juniper's voice</b> Piper, LJ Speech (public domain) · <b>Customer &amp; narrator</b> Kokoro-82M (Apache-2.0)<br>
+    <b>Built with</b> Vibium<br><b>Juniper's voice</b> Piper, LJ Speech (public domain)<br><b>Customer &amp; narrator</b> Kokoro-82M (Apache-2.0)<br>
     <b>Ears</b> Whisper via transformers.js and whisper.cpp
   </div>
 </section>
 <section class="card" id="scenebg"></section>
 <script>
+  // Title-safe area: 90% of the frame. Each card's content is zoomed to fill it.
+  const SAFE_W = 1728, SAFE_H = 972, MAX_ZOOM = 2.2;
   const id = location.hash.slice(1) || 'intro';
-  document.getElementById(id).classList.add('on');
+  const card = document.getElementById(id);
+  card.classList.add('on');
+  if (card.children.length) {
+    const fit = document.createElement('div');
+    fit.className = 'fit';
+    fit.append(...card.childNodes);
+    card.append(fit);
+    const place = () => {
+      fit.style.zoom = 1;
+      const r = fit.getBoundingClientRect();
+      fit.style.zoom = Math.min(SAFE_W / r.width, SAFE_H / r.height, MAX_ZOOM);
+      const q = fit.getBoundingClientRect();
+      window.__fit = { zoom: +fit.style.zoom, left: Math.round(q.left), right: Math.round(1920 - q.right), top: Math.round(q.top), bottom: Math.round(1080 - q.bottom) };
+    };
+    document.fonts.ready.then(place);
+  }
 </script>
 </body>
 </html>
