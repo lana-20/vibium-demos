@@ -53,7 +53,7 @@ $ vibium listen --json
 $ vibium text [data-testid=items]
   large latte
   check screen says 'large latte'                    pass (ok)
-  check voice says 'large latte'                     fail (ok)
+  check voice says 'small latte', screen says 'large latte' fail (ok)
 
 ## 4. The slow agent (?bug=slow)
 $ vibium go http://127.0.0.1:8765/?bug=slow

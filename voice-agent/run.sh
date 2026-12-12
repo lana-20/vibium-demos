@@ -105,7 +105,7 @@ run say "Hi, can I get a large latte, please?"
 hear
 run text '[data-testid=items]'
 check "screen says 'large latte'" pass "$(v text '[data-testid=items]' | grep -qi 'large latte'; echo $?)"
-check "voice says 'large latte'" fail "$(has 'large latte'; echo $?)"
+check "voice says 'small latte', screen says 'large latte'" fail "$(has 'large latte'; echo $?)"
 
 open "4. The slow agent (?bug=slow)" "${URL}?bug=slow"
 run say "Hi, can I get a large latte, please?"
