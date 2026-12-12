@@ -251,6 +251,15 @@ def sections():
 
 
 segments, idx = [], 0
+# Players that ignore embedded cover art (LinkedIn, GitHub) show the first
+# frame, so the video opens on the thumbnail for a second.
+POSTER = OUT / "thumbnail-1080.png"
+if POSTER.exists():
+    seg = BUILD / "00-poster.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-t", "1", "-i", str(POSTER),
+         "-f", "lavfi", "-t", "1", "-i", f"anullsrc=r={SR}:cl=stereo", "-map", "0:v", "-map", "1:a", "-r", str(FPS),
+         "-vf", f"scale={W}:{H}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-c:a", "aac", "-ar", str(SR), "-ac", "2", str(seg)])
+    segments.append({"path": seg, "secs": 1.0, "kind": "poster", "subs": [], "voiced": []})
 for name, body in sections():
     music = "full" if any(line.strip() == "[music full]" for line in body) else "duck"
     text = []
@@ -296,6 +305,8 @@ if args.music:
             gain[a:b] = MUSIC_FULL if s["music"] == "full" else MUSIC_GAP
             for v0, v1 in s["voiced"]:
                 gain[int((t + v0) * SR):int((t + v1) * SR)] = MUSIC_UNDER_VOICE if s["music"] == "full" else MUSIC_UNDER_VOICE * 0.8
+        elif s["kind"] == "poster":
+            gain[a:b] = 0.0
         else:
             gain[a:b] = MUSIC_FLOOR
             edges = [0.0] + [x for v in s["voiced"] for x in v] + [s["secs"]]
@@ -326,6 +337,14 @@ if args.music:
          "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)])
 else:
     run(["ffmpeg", "-v", "error", "-y", "-i", str(voice_mix), "-c", "copy", "-movflags", "+faststart", str(final)])
+
+
+thumb = OUT / "thumbnail.png"
+if thumb.exists():
+    covered = OUT / "covered.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(final), "-i", str(thumb), "-map", "0", "-map", "1",
+         "-c", "copy", "-c:v:1", "png", "-disposition:v:1", "attached_pic", "-movflags", "+faststart", str(covered)])
+    covered.replace(final)
 
 
 def srt_time(t):
