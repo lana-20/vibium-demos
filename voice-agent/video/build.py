@@ -32,6 +32,12 @@ OUT.mkdir(exist_ok=True)
 W, H, FPS, SR = 1920, 1080, 30, 48000
 VOICE = "af_heart"
 PAD = 0.6
+# Scene layout. The page and the terminal end above CAPTION_TOP; captions
+# sit alone in the band below, so they never cover the page.
+PAGE_X, PAGE_Y, PAGE_H = 40, 80, 830
+PAGE_W = round(1280 * PAGE_H / 954 / 2) * 2
+CLIP_Y, CLIP_H = 30, 880
+CAPTION_TOP, CAPTION_Y = 925, 995
 # Kokoro reads "Vibium" as VIB-ee-um. It is VIBE-ee-um, like vibe + Selenium.
 SAY_AS = [(r"\bVibium's\b", "[Vibium's](/vˈIbiəmz/)"), (r"\bVibium\b", "[Vibium](/vˈIbiəm/)")]
 
@@ -109,7 +115,7 @@ ASS_HEAD = [
     "Style: Title,Kalam,44,&H00E6EFF3,&H00000000,&H00000000,1,0,1,0,0,7,0,0,0",
     "Style: Tag,Inter,22,&H00BBCBD9,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0",
     "Style: Head,Inter,22,&H00B0C0B8,&H00000000,&H00000000,0,0,1,0,0,7,0,0,0",
-    "Style: Say,Inter,34,&H00FFFFFF,&H00000000,&HC0120D0B,0,0,3,14,0,2,0,0,0",
+    "Style: Say,Inter,30,&H00FFFFFF,&H00000000,&H20120D0B,0,0,3,12,0,2,0,0,0",
     "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
 ]
 
@@ -185,26 +191,26 @@ def rec_segment(n, idx, a=None, b=None, tail=1.2):
         if s1 <= a or s0 >= b:
             continue
         ass.append(f"Dialogue: 2,{ass_time(s0 - a)},{ass_time(min(s1, b) - a + 0.2)},Say,,0,0,0,,"
-                   f"{{\\pos({(330 + 1590) // 2 if clip else 40 + 603},{1000 if clip else 930})}}{{\\b1}}{who}:{{\\b0}} {ass_escape(text)}")
+                   f"{{\\q2}}{{\\pos({W // 2 if clip else PAGE_X + PAGE_W // 2},{CAPTION_Y})}}{{\\b1}}{who}:{{\\b0}} {ass_escape(text)}")
     if clip:
-        graph_v = (f"[1:v]scale={W}:{H}[bg];[0:v]trim={a}:{b},setpts=PTS-STARTPTS,scale=-2:1000,"
-                   f"tpad=stop_mode=clone:stop_duration={tail}[v];[bg][v]overlay=(W-w)/2:40")
+        graph_v = (f"[1:v]scale={W}:{H}[bg];[0:v]trim={a}:{b},setpts=PTS-STARTPTS,scale=-2:{CLIP_H},"
+                   f"tpad=stop_mode=clone:stop_duration={tail}[v];[bg][v]overlay=(W-w)/2:{CLIP_Y}")
     else:
         ass += [
             f"Dialogue: 0,0:00:00.00,{end},Title,,0,0,0,,{{\\pos(40,20)}}{ass_escape(title)}",
             f"Dialogue: 0,0:00:00.00,{end},Tag,,0,0,0,,{{\\pos(40,1032)}}Recorded by Vibium in the browser. The customer's voice is mixed in from the recording: live, it goes only to the page's microphone.",
-            f"Dialogue: 0,0:00:00.00,{end},Head,,0,0,0,,{{\\pos(1318,102)}}run.sh — what Vibium sent and heard",
+            f"Dialogue: 0,0:00:00.00,{end},Head,,0,0,0,,{{\\pos(1318,{PAGE_Y + 12})}}run.sh — what Vibium sent and heard",
         ]
-        rows, y = [], 150
+        rows, y = [], PAGE_Y + 60
         for t, text, style in terminal_events(n, started):
             for part in textwrap.wrap(text, 40, subsequent_indent="  ") or [""]:
                 rows.append((t, part, style, y))
                 y += 30
-        overflow = max(0, y - (H - 100))
+        overflow = max(0, y - (PAGE_Y + PAGE_H - 10))
         for t, part, style, yy in rows:
             ass.append(f"Dialogue: 1,{ass_time(t)},{end},{style},,0,0,0,,{{\\pos(1318,{yy - overflow})}}{ass_escape(part)}")
-        graph_v = (f"[1:v]scale={W}:{H}[bg];[0:v]scale=-2:900,tpad=stop_mode=clone:stop_duration={tail}[v];"
-                   f"[bg][v]overlay=40:90,drawbox=x=1288:y=90:w=592:h=900:color=0x120d0b@0.92:t=fill")
+        graph_v = (f"[1:v]scale={W}:{H}[bg];[0:v]scale=-2:{PAGE_H},tpad=stop_mode=clone:stop_duration={tail}[v];"
+                   f"[bg][v]overlay={PAGE_X}:{PAGE_Y},drawbox=x=1288:y={PAGE_Y}:w=592:h={PAGE_H}:color=0x120d0b@0.94:t=fill")
     ass_path = BUILD / f"{idx:02d}-rec{n}.ass"
     ass_path.write_text("\n".join(ass) + "\n")
     seg = BUILD / f"{idx:02d}-rec{n}.mp4"

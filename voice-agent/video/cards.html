@@ -7,14 +7,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Kalam:wght@300;400;700&family=Yellowtail&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --chalk:#f3efe6; --dim:#d9cbbb; --pink:#f2b8b0; --mint:#b9e3cf; --neon:#ffb37a; --hot:#ff6f61; --copper:#e08a5f; --red:#ff8f80; }
+  :root { --chalk:#f3efe6; --dim:#f6e6d4; --pink:#f2b8b0; --mint:#b9e3cf; --neon:#ffc27a; --hot:#ff7a3d; --copper:#e08a5f; --red:#ff8a70; }
   html, body { margin:0; width:1920px; height:1080px; overflow:hidden; color:var(--chalk); font-family: Inter, system-ui, sans-serif; }
   body {
     background:
-      radial-gradient(1400px 700px at 50% -200px, #ffb37a30, transparent 70%),
-      radial-gradient(900px 500px at 50% 120%, #00000090, transparent 70%),
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='96'><g fill='none' stroke='%23000' stroke-opacity='.34' stroke-width='4'><path d='M0 2h180M0 50h180M2 0v48M92 0v48M47 48v48M137 48v48'/></g></svg>"),
-      linear-gradient(180deg, #3a241c, #2a1c17 55%, #1b1311);
+      radial-gradient(1500px 820px at 50% 50%, #1c0906e6, #1c0906b3 55%, #1c090633 100%),
+      radial-gradient(1400px 700px at 50% -200px, #ffd29a40, transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='64'><g fill-opacity='.55'><rect x='3' y='3' width='57' height='28' fill='%23b4532f'/><rect x='63' y='3' width='55' height='28' fill='%238c3520'/><rect x='-28' y='35' width='57' height='28' fill='%23a3472a'/><rect x='33' y='35' width='57' height='28' fill='%23c2633a'/><rect x='93' y='35' width='57' height='28' fill='%23a3472a'/></g><g fill='none' stroke='%23e8d2b4' stroke-opacity='.30' stroke-width='3'><path d='M0 1.5h120M0 33.5h120M1.5 0v32M61.5 0v32M31.5 32v32M91.5 32v32'/></g></svg>"),
+      linear-gradient(180deg, #9a4128, #6a2a1a 60%, #2b120c);
+    background-size: auto, auto, 180px 96px, auto;
   }
   .card { display:none; box-sizing:border-box; width:1920px; height:1080px; padding:0; align-items:center; justify-content:center; text-align:center; }
   .fit { display:flex; flex-direction:column; align-items:center; gap:34px; }
@@ -124,7 +125,7 @@
   <div class="watch">Watch <b>the latency</b></div>
 </section>
 <section class="card center" id="scene4-after">
-  <div class="big">Right words.<br><span class="red">5.5 s</span> to start. Budget: 4 s.</div>
+  <div class="big">Right words.<br><span class="red">5.75 s</span> to start. Budget: 4 s.</div>
 </section>
 
 <section class="card center" id="verdict">
@@ -140,7 +141,7 @@
 
 <section class="card" id="try">
   <div class="kicker">Try it yourself</div>
-  <div class="term"><span class="c"># a page that asked for the microphone is open</span><br>vibium say "Can I get a large latte?"<br>vibium listen --json<br><span class="c"># {"text":"One large latte, anything else.","latencyMs":3070,…}</span></div>
+  <div class="term"><span class="c"># a page that asked for the microphone is open</span><br>vibium say "Can I get a large latte?"<br>vibium listen --json<br><span class="c"># {"text":"One large latte, anything else.","latencyMs":3440,…}</span></div>
   <p>Say and listen are on Vibium's <code>main</code> branch today.</p>
 </section>
 

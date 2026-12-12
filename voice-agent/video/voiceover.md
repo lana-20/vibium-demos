@@ -13,7 +13,7 @@ fills only the gaps between their lines, and it stays out of scene 2's
 silence, which is the bug.
 
 ## coldopen
-[clip 3 7.9 16.4]
+[clip 3 8.3 17.0]
 The customer asked for a large latte. The screen says large latte. Juniper just said small. Would your tests notice?
 
 ## intro
@@ -54,7 +54,7 @@ Scene four. The slow agent. Same words, same order. This time, watch the latency
 [scene 4]
 
 ## scene4-after
-The right answer, but it took five and a half seconds to start. Listen measured it, so the latency check failed.
+The right answer, but it took almost six seconds to start. Listen measured it, so the latency check failed.
 
 ## verdict
 Here's the scorecard. A screen-only test passes all four scenes. A test that listens catches all three bugs.

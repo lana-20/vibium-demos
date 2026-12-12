@@ -10,7 +10,7 @@ $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
   heard: One large latte, anything else.
-  latency: 3070 ms
+  latency: 3440 ms
   check reply says 'large latte'                     pass (ok)
   check reply within 4000 ms                         pass (ok)
 $ vibium text [data-testid=items]
@@ -19,7 +19,7 @@ $ vibium say That's all, thanks.
   Said "That's all, thanks." (1.1 s, command  am_michael, cached)
 $ vibium listen --json
   heard: Great your order is in. It'll be ready in about three minutes.
-  latency: 2630 ms
+  latency: 2810 ms
   check order confirmed out loud                     pass (ok)
 $ vibium text [data-testid=orderState]
   placed
@@ -29,11 +29,11 @@ $ vibium go http://127.0.0.1:8765/?bug=silent
 $ vibium click [data-testid=talk]
   Clicked element: [data-testid=talk]
 $ vibium listen --json
-  heard: Hi. Welcome to Juniper. What can I get you?
+  heard: Hi, welcome to Juniper. What can I get you?
 $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
-  heard: (nothing) no_speech: listened to session for 10.4 s, from the end of the last say, and heard no speech (peak level -120 dBFS)
+  heard: (nothing) no_speech: listened to session for 10.3 s, from the end of the last say, and heard no speech (peak level -120 dBFS)
 $ vibium text [data-testid=log] li.agent:last-child
   One large latte. Anything else?
   check screen shows the reply                       pass (ok)
@@ -44,12 +44,12 @@ $ vibium go http://127.0.0.1:8765/?bug=mismatch
 $ vibium click [data-testid=talk]
   Clicked element: [data-testid=talk]
 $ vibium listen --json
-  heard: Hi, welcome to Juniper. What can I get you?
+  heard: Welcome to Juniper. What can I get here?
 $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
-  heard: one small latte, anything else.
-  latency: 3000 ms
+  heard: One small latte, anything else.
+  latency: 3120 ms
 $ vibium text [data-testid=items]
   large latte
   check screen says 'large latte'                    pass (ok)
@@ -65,7 +65,7 @@ $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
   heard: One large latte, anything else.
-  latency: 5520 ms
+  latency: 5750 ms
   check reply says 'large latte'                     pass (ok)
   check reply within 4000 ms                         fail (ok)
 

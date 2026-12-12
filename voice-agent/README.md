@@ -66,7 +66,7 @@ $ vibium say Hi, can I get a large latte, please?
   Said "Hi, can I get a large latte, please?" (2.2 s, command  am_michael, cached)
 $ vibium listen --json
   heard: One large latte, anything else.
-  latency: 3070 ms
+  latency: 3440 ms
   check reply says 'large latte'                     pass (ok)
   check reply within 4000 ms                         pass (ok)
 ```
@@ -75,9 +75,9 @@ Then three planted bugs, each one that a screen-only test passes:
 
 | Scene | The screen | What `listen` heard |
 | --- | --- | --- |
-| 2 · `?bug=silent` | "One large latte. Anything else?" | `no_speech: listened to session for 10.4 s, from the end of the last say, and heard no speech (peak level -120 dBFS)` |
+| 2 · `?bug=silent` | "One large latte. Anything else?" | `no_speech: listened to session for 10.3 s, from the end of the last say, and heard no speech (peak level -120 dBFS)` |
 | 3 · `?bug=mismatch` | Order: "large latte" | "One small latte, anything else." |
-| 4 · `?bug=slow` | The right reply | "One large latte, anything else.", at 5520 ms against a 4000 ms budget |
+| 4 · `?bug=slow` | The right reply | "One large latte, anything else.", at 5750 ms against a 4000 ms budget |
 
 `run.sh` exits 0 when every check comes out as its scene expects.
 
